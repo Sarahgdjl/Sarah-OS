@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #581D32;
+  --color-cherry: #260F19;
+  --color-midnight: #151215;
+  --color-gold: #C5A15B;
+  --color-champagne: #E5D4B5;
+  --color-ivory: #F0E8DE;
+  --color-rose: #A97883;
+  --color-mocha: #49342F;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+/* Semantic tokens, themes swap these */
+@theme {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+}
+
+:root, [data-theme="burgundy"] {
+  --bg: #151215; --surface: #260F19; --surface-2: #33141F;
+  --brand: #581D32; --accent: #C5A15B; --line: rgba(197,161,91,.22);
+  --ink: #F0E8DE; --muted: #A97883;
+}
+[data-theme="mocha"] {
+  --bg: #1a1311; --surface: #2a1f1c; --surface-2: #49342F;
+  --brand: #49342F; --accent: #C5A15B; --line: rgba(197,161,91,.2);
+  --ink: #F0E8DE; --muted: #C9B59A;
+}
+[data-theme="noir"] {
+  --bg: #0b080a; --surface: #151215; --surface-2: #1d1519;
+  --brand: #581D32; --accent: #C5A15B; --line: rgba(229,212,181,.14);
+  --ink: #E5D4B5; --muted: #8a6a73;
+}
+[data-theme="rose"] {
+  --bg: #241519; --surface: #342026; --surface-2: #432a31;
+  --brand: #A97883; --accent: #E5D4B5; --line: rgba(229,212,181,.2);
+  --ink: #F0E8DE; --muted: #C99BA6;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--font-serif); letter-spacing: .01em; }
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_30px_rgba(0,0,0,.35)];
+  }
+  .btn-gold {
+    border-radius: 0.75rem;
+    background: var(--accent);
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    color: var(--midnight);
+    transition: filter 150ms ease, transform 150ms ease;
+  }
+  .btn-gold:hover {
+    filter: brightness(1.10);
+  }
+  .btn-gold:active {
+    transform: scale(.98);
+  }
+}
